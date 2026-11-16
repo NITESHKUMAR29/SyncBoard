@@ -11,6 +11,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -29,21 +30,26 @@ import com.example.designsystem.component.SyncManagerInput
 import com.example.designsystem.component.VerticalSpace
 
 @Composable
-fun SignUpScreen(modifier: Modifier = Modifier, onLoginClick: () -> Unit) {
+fun SignUpScreen(modifier: Modifier = Modifier, onLoginClick: () -> Unit,onProceedClick: () -> Unit) {
     var email by remember { mutableStateOf("") }
     var name by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
     val scrollState = rememberScrollState()
     val viewModel: AuthViewmodel = hiltViewModel()
     val uiState by viewModel.signUp.collectAsState()
+    val loading = uiState.isLoading
 
-    if (uiState.isLoading){
-        Log.d("SignUpScreen", "SignUpScreen: Loading")
+    Log.d("SignUpScreen", "SignUpScreen: $loading")
+
+
+
+    LaunchedEffect(uiState.isSuccessful) {
+        if (uiState.isSuccessful){
+            onProceedClick()
+            Log.d("SignUpScreen", "SignUpScreen: ${uiState.data}")
+        }
     }
 
-    if (uiState.isSuccessful){
-        Log.d("SignUpScreen", "SignUpScreen: ${uiState.data}")
-    }
 
     if (uiState.error != null) {
         Log.d("SignUpScreen", "SignUpScreen: ${uiState.error}")
@@ -105,7 +111,7 @@ fun SignUpScreen(modifier: Modifier = Modifier, onLoginClick: () -> Unit) {
         VerticalSpace(24)
         SyncBoardButton("Sign Up", onClick = {
             viewModel.signUp(name, email, password)
-        })
+        },isLoader = loading)
         VerticalSpace(24)
         Row(
             verticalAlignment = Alignment.CenterVertically,

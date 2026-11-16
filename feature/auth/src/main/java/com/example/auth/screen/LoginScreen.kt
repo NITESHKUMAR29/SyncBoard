@@ -1,6 +1,7 @@
 package com.example.auth.screen
 
 import android.util.Log
+import android.widget.Toast
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -18,6 +19,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -25,6 +27,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.example.auth.viewmodel.AuthViewmodel
@@ -37,17 +40,23 @@ import com.example.designsystem.component.VerticalSpace
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
-fun LoginScreen(modifier: Modifier = Modifier, onSignUpClick: () -> Unit) {
+fun LoginScreen(modifier: Modifier = Modifier, onSignUpClick: () -> Unit,onProceedClick: () -> Unit) {
     var email by remember { mutableStateOf("") }
     var password by remember { mutableStateOf("") }
     val scrollState = rememberScrollState()
     val viewModel: AuthViewmodel = hiltViewModel()
     val uiState by viewModel.login.collectAsState()
-    if (uiState.isSuccessful) {
-        Log.d("LoginScreen", uiState.data.toString())
+    val context = LocalContext.current
+
+    LaunchedEffect(uiState.isSuccessful) {
+        if (uiState.isSuccessful){
+            onProceedClick()
+            Log.d("SignUpScreen", "SignUpScreen: ${uiState.data}")
+        }
     }
 
     if (uiState.error != null) {
+        Toast.makeText(context, uiState.error.toString(), Toast.LENGTH_SHORT).show()
         Log.d("LoginScreen", uiState.error.toString())
     }
 

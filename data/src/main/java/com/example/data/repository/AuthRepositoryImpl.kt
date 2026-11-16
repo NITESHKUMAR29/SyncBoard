@@ -9,13 +9,18 @@ import com.example.data.network.NetworkException
 import com.example.domain.error.AppError
 import com.example.domain.model.AuthResponse
 import com.example.domain.model.LoginRequest
+import com.example.data.mapper.toAuthSession
 import com.example.domain.model.SignUpRequest
 import com.example.domain.repository.AuthRepository
+import com.example.domain.repository.TokenRepository
 import com.example.network.apiInterface.SyncBoardApi
 
 import javax.inject.Inject
 
-class AuthRepositoryImpl @Inject constructor(val api: SyncBoardApi) : AuthRepository {
+class AuthRepositoryImpl @Inject constructor(
+    private val api: SyncBoardApi,
+    private val tokenRepository: TokenRepository
+) : AuthRepository {
     override suspend fun login(
         email: String,
         password: String
@@ -35,19 +40,15 @@ class AuthRepositoryImpl @Inject constructor(val api: SyncBoardApi) : AuthReposi
             if (response.isSuccessful) {
 
                 val body = response.body()
+                    ?: return Result.failure(AppError.Unknown())
 
-                if (body != null) {
+                val authResponse = body.toAuthResponse()
 
-                    Result.success(
-                        body.toAuthResponse()
-                    )
+                tokenRepository.saveSession(
+                    authResponse.toAuthSession()
+                )
 
-                } else {
-
-                    Result.failure(
-                        AppError.Unknown()
-                    )
-                }
+                Result.success(authResponse)
 
             } else {
 
@@ -87,11 +88,15 @@ class AuthRepositoryImpl @Inject constructor(val api: SyncBoardApi) : AuthReposi
 
             if (response.isSuccessful) {
                 val body = response.body()
-                if (body != null) {
-                    Result.success(body.toAuthResponse())
-                } else {
-                    Result.failure(AppError.Unknown())
-                }
+                    ?: return Result.failure(AppError.Unknown())
+
+                val authResponse = body.toAuthResponse()
+
+                tokenRepository.saveSession(
+                    authResponse.toAuthSession()
+                )
+
+                Result.success(authResponse)
             } else {
                 val networkException = ApiErrorHandler.handleResponse(response)
                 Result.failure(networkException.toAppError())

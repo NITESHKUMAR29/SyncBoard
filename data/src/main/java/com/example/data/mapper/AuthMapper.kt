@@ -1,6 +1,7 @@
 package com.example.data.mapper
 
 import com.example.domain.model.AuthResponse
+import com.example.domain.model.AuthSession
 import com.example.domain.model.LoginRequest
 import com.example.domain.model.SignUpRequest
 import com.example.domain.model.User
@@ -26,6 +27,15 @@ fun AuthResponseDto.toAuthResponse(): AuthResponse {
     )
 }
 
+fun AuthResponse.toAuthSession(): AuthSession{
+    return AuthSession(
+        accessToken = this.accessToken,
+        accessTokenExpiresAt = this.accessTokenExpiresAt,
+        refreshToken = this.refreshToken,
+        refreshTokenExpiresAt = this.refreshTokenExpiresAt,
+        user = this.user
+    )
+}
 fun UserDto.toUser(): User{
     return User(
         id = this.id,
