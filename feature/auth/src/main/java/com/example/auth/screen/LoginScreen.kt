@@ -7,13 +7,9 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.rememberBasicTooltipState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
@@ -35,7 +31,7 @@ import com.example.designsystem.component.HorizontalSpace
 import com.example.designsystem.component.InputBoxTitleText
 import com.example.designsystem.component.SyncBoardButton
 import com.example.designsystem.component.SyncBoardLogo
-import com.example.designsystem.component.SyncManagerInput
+import com.example.designsystem.component.SyncBoardInput
 import com.example.designsystem.component.VerticalSpace
 
 @OptIn(ExperimentalFoundationApi::class)
@@ -96,11 +92,11 @@ fun LoginScreen(modifier: Modifier = Modifier, onSignUpClick: () -> Unit,onProce
         VerticalSpace(30)
         InputBoxTitleText("Email")
         VerticalSpace(8)
-        SyncManagerInput(email, onValueChange = { email = it })
+        SyncBoardInput(email, onValueChange = { email = it })
         VerticalSpace(20)
         InputBoxTitleText("Password")
         VerticalSpace(8)
-        SyncManagerInput(
+        SyncBoardInput(
             password,
             onValueChange = { password = it },
             isPassword = true

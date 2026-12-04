@@ -1,6 +1,7 @@
 package com.example.data.repository
 
 import android.util.Log
+import com.example.data.mapper.toAppError
 import com.example.data.mapper.toAuthResponse
 import com.example.data.mapper.toLoginRequestDto
 import com.example.data.mapper.toSignUpRequestDto
@@ -84,7 +85,7 @@ class AuthRepositoryImpl @Inject constructor(
 
         return try {
             val response = api.register(signUpRequest.toSignUpRequestDto())
-            Log.d("AuthRepositoryImpl", "register: ${response.body()}")
+            Log.d("AuthRepositoryImpl", "register: ${response}")
 
             if (response.isSuccessful) {
                 val body = response.body()
@@ -113,32 +114,3 @@ class AuthRepositoryImpl @Inject constructor(
     }
 }
 
-private fun NetworkException.toAppError(): AppError {
-
-    return when (this) {
-
-        is NetworkException.NoInternet ->
-            AppError.NoInternet()
-
-        is NetworkException.Timeout ->
-            AppError.Timeout()
-
-        is NetworkException.Unauthorized ->
-            AppError.Unauthorized()
-
-        is NetworkException.Forbidden ->
-            AppError.Forbidden()
-
-        is NetworkException.NotFound ->
-            AppError.NotFound()
-
-        is NetworkException.ServerError ->
-            AppError.ServerError()
-
-        is NetworkException.EmptyResponse ->
-            AppError.Unknown()
-
-        is NetworkException.Unknown ->
-            AppError.Unknown()
-    }
-}

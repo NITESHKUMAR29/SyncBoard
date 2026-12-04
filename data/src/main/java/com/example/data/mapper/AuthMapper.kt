@@ -26,7 +26,20 @@ fun AuthResponseDto.toAuthResponse(): AuthResponse {
         user = this.user.toUser()
     )
 }
-
+fun AuthResponseDto.toAuthSession(): AuthSession {
+    return AuthSession(
+        accessToken = accessToken,
+        accessTokenExpiresAt = accessTokenExpiresAt,
+        refreshToken = refreshToken,
+        refreshTokenExpiresAt = refreshTokenExpiresAt,
+        user = User(
+            id = user.id,
+            name = user.name,
+            avatarUrl = user.avatarUrl,
+            email = user.email
+        )
+    )
+}
 fun AuthResponse.toAuthSession(): AuthSession{
     return AuthSession(
         accessToken = this.accessToken,

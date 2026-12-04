@@ -26,7 +26,7 @@ import com.example.designsystem.component.HorizontalSpace
 import com.example.designsystem.component.InputBoxTitleText
 import com.example.designsystem.component.SyncBoardButton
 import com.example.designsystem.component.SyncBoardLogo
-import com.example.designsystem.component.SyncManagerInput
+import com.example.designsystem.component.SyncBoardInput
 import com.example.designsystem.component.VerticalSpace
 
 @Composable
@@ -89,15 +89,15 @@ fun SignUpScreen(modifier: Modifier = Modifier, onLoginClick: () -> Unit,onProce
         VerticalSpace(30)
         InputBoxTitleText("Name")
         VerticalSpace(8)
-        SyncManagerInput(name, onValueChange = { name = it })
+        SyncBoardInput(name, onValueChange = { name = it })
         VerticalSpace(20)
         InputBoxTitleText("Email")
         VerticalSpace(8)
-        SyncManagerInput(email, onValueChange = { email = it })
+        SyncBoardInput(email, onValueChange = { email = it })
         VerticalSpace(20)
         InputBoxTitleText("Password")
         VerticalSpace(8)
-        SyncManagerInput(
+        SyncBoardInput(
             password,
             onValueChange = { password = it },
             isPassword = true

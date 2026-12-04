@@ -9,13 +9,14 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import com.example.auth.screen.LoginScreen
-import com.example.auth.viewmodel.SplashViewmodel
 import com.example.navigation.BoardRoute
 import com.example.navigation.LoginRoute
 import com.example.navigation.SignUpRoute
 import com.example.navigation.StartupRoute
+import com.example.navigation.WorkSpaceSelectionRoute
 import com.example.navigation.WorkspaceRoute
-import com.example.workspace.screen.WorkspaceScreen
+import com.example.workspace.screen.MainWorkspaceScreen
+import com.example.workspace.screen.WorkSpaceScreen
 
 @Composable
 fun AppNavigation (navController: NavHostController, modifier: Modifier = Modifier) {
@@ -54,11 +55,17 @@ fun AppNavigation (navController: NavHostController, modifier: Modifier = Modifi
         }
 
         composable<BoardRoute> {
-            BoardScreen()
+            BoardScreen(onWorkSpaceClick = {
+                navController.navigate(WorkSpaceSelectionRoute)
+            })
         }
 
         composable<WorkspaceRoute> {
-            WorkspaceScreen()
+            MainWorkspaceScreen(navController = navController)
+        }
+
+        composable<WorkSpaceSelectionRoute> {
+            WorkSpaceScreen()
         }
     }
 

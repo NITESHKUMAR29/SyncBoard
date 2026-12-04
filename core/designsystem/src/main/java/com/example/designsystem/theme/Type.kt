@@ -32,6 +32,8 @@ val IBMPlexSans = FontFamily(
 
 // Set of Material typography styles to start with
 val Typography = Typography(
+
+
     displayLarge = TextStyle(
         fontFamily = BricolageGrotesque,
         fontWeight = FontWeight.Bold,
@@ -39,6 +41,7 @@ val Typography = Typography(
         lineHeight = 40.sp,
         letterSpacing = (-0.01).em
     ),
+
     displayMedium = TextStyle(
         fontFamily = BricolageGrotesque,
         fontWeight = FontWeight.Bold,
@@ -46,6 +49,7 @@ val Typography = Typography(
         lineHeight = 32.sp,
         letterSpacing = (-0.01).em
     ),
+
     displaySmall = TextStyle(
         fontFamily = BricolageGrotesque,
         fontWeight = FontWeight.Bold,
@@ -53,35 +57,38 @@ val Typography = Typography(
         lineHeight = 28.sp,
         letterSpacing = (-0.01).em
     ),
+
     titleLarge = TextStyle(
         fontFamily = BricolageGrotesque,
         fontWeight = FontWeight.Bold,
         fontSize = 23.sp,
         lineHeight = 28.sp
     ),
+
     bodyLarge = TextStyle(
         fontFamily = IBMPlexSans,
         fontWeight = FontWeight.Normal,
         fontSize = 16.sp,
-        lineHeight = 24.sp,
-        letterSpacing = 0.sp
+        lineHeight = 24.sp
     ),
+
     bodyMedium = TextStyle(
         fontFamily = IBMPlexSans,
         fontWeight = FontWeight.Normal,
         fontSize = 15.sp,
-        lineHeight = 22.sp,
-        letterSpacing = 0.sp
+        lineHeight = 22.sp
     ),
+
     labelLarge = TextStyle(
         fontFamily = IBMPlexSans,
         fontWeight = FontWeight.SemiBold,
         fontSize = 14.sp,
         lineHeight = 20.sp
     ),
+
     labelSmall = TextStyle(
         fontFamily = IBMPlexSans,
-        fontWeight = FontWeight.Medium,
+        fontWeight = FontWeight.Normal,
         fontSize = 12.sp,
         lineHeight = 16.sp
     )

@@ -14,17 +14,26 @@ import com.example.designsystem.theme.ButtonShape
 
 
 @Composable
-fun SyncBoardButton(text: String,onClick: () -> Unit,isLoader: Boolean = false) {
+fun SyncBoardButton(
+    text: String,
+    onClick: () -> Unit,
+    isLoader: Boolean = false,
+    enabled: Boolean = true
+) {
     Button(
         onClick = onClick,
-        modifier = Modifier.fillMaxWidth().height(56.dp),
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(56.dp),
         shape = ButtonShape,
-        enabled = !isLoader
+        enabled = enabled && !isLoader
     ) {
         if (!isLoader) {
-            Text(text = text, style = MaterialTheme.typography.labelLarge)
-        }
-        else{
+            Text(
+                text = text,
+                style = MaterialTheme.typography.labelLarge
+            )
+        } else {
             CircularProgressIndicator(
                 modifier = Modifier.size(24.dp),
                 color = MaterialTheme.colorScheme.onPrimary,
@@ -32,5 +41,4 @@ fun SyncBoardButton(text: String,onClick: () -> Unit,isLoader: Boolean = false) 
             )
         }
     }
-
 }

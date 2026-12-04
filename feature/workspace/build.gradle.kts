@@ -29,10 +29,12 @@ android {
 
 dependencies {
     implementation(project(":core:designsystem"))
+    implementation(project(":core:navigation"))
     implementation(project(":feature:board"))
     implementation(project(":feature:task"))
     implementation(project(":feature:activity"))
     implementation(project(":feature:setting"))
+    implementation(project(":domain"))
 
     implementation(libs.androidx.compose.runtime)
     implementation(libs.hilt.android)
@@ -50,5 +52,6 @@ dependencies {
     testImplementation(libs.junit)
     androidTestImplementation(libs.androidx.espresso.core)
     androidTestImplementation(libs.androidx.junit)
+    debugImplementation(libs.androidx.compose.ui.tooling)
 
 }

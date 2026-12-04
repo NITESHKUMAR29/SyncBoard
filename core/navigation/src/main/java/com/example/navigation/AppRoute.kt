@@ -15,3 +15,6 @@ data object BoardRoute
 
 @Serializable
 data object WorkspaceRoute
+
+@Serializable
+data object WorkSpaceSelectionRoute

@@ -1,4 +1,3 @@
-
 package com.example.workspace.screen
 
 import ActivityScreen
@@ -12,9 +11,11 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
+import androidx.navigation.NavHostController
+import com.example.navigation.WorkSpaceSelectionRoute
 
 @Composable
-fun WorkspaceScreen() {
+fun MainWorkspaceScreen(navController: NavHostController) {
 
     var selectedTab by remember {
         mutableStateOf(WorkspaceTab.BOARDS)
@@ -40,7 +41,9 @@ fun WorkspaceScreen() {
             when (selectedTab) {
 
                 WorkspaceTab.BOARDS -> {
-                    BoardScreen()
+                    BoardScreen(
+                        modifier = Modifier,
+                        onWorkSpaceClick = { navController.navigate(WorkSpaceSelectionRoute) })
                 }
 
                 WorkspaceTab.TASKS -> {

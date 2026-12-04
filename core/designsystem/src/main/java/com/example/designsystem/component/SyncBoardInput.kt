@@ -1,7 +1,6 @@
 package com.example.designsystem.component
 
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Visibility
@@ -13,11 +12,10 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
-import androidx.compose.ui.unit.dp
 import com.example.designsystem.theme.InputShape
 
 @Composable
-fun SyncManagerInput(
+fun SyncBoardInput(
     value: String,
     onValueChange: (String) -> Unit,
     modifier: Modifier = Modifier,
